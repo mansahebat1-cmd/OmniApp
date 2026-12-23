@@ -153,140 +153,124 @@ private fun BottomNavItem(
 
 @Composable
 private fun HomeScreen(onOpen: (Destination) -> Unit, onAssistant: () -> Unit) {
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 100.dp),
-        verticalArrangement = Arrangement.spacedBy(20.dp)
-    ) {
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 18.dp, bottom = 108.dp), verticalArrangement = Arrangement.spacedBy(22.dp)) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
-                    Box(
-                        Modifier.size(46.dp).clip(RoundedCornerShape(16.dp))
-                            .background(Brush.linearGradient(listOf(Color(0xFF5EA8FF), Color(0xFF4771E8)))),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text("O", color = Color.White, fontSize = 27.sp, fontWeight = FontWeight.ExtraBold)
-                    }
-                    Spacer(Modifier.width(11.dp))
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text("OmniApp", fontSize = 21.sp, fontWeight = FontWeight.ExtraBold, color = Ink)
-                        Text("Your everyday companion", fontSize = 10.sp, color = Muted, letterSpacing = .25.sp)
-                    }
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text("OMNIAPP", color = Color(0xFF8B96AB), fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.2.sp)
+                    Text("Ruang kendalimu.", color = Color(0xFF101B35), fontSize = 23.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-.7).sp)
                 }
-                Surface(
-                    onClick = { onOpen(Destination.Profile) },
-                    shape = CircleShape,
-                    color = Color.White,
-                    shadowElevation = 2.dp
-                ) {
-                    Box(Modifier.size(42.dp), contentAlignment = Alignment.Center) {
-                        Icon(Icons.Outlined.Person, contentDescription = "Profil", tint = Blue, modifier = Modifier.size(22.dp))
-                    }
+                Surface(onClick = { onOpen(Destination.Profile) }, shape = CircleShape, color = Color.White, shadowElevation = 3.dp) {
+                    Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) { Icon(Icons.Outlined.Person, "Profil", tint = Color(0xFF25365B), modifier = Modifier.size(21.dp)) }
                 }
-                Spacer(Modifier.width(8.dp))
-                Surface(
-                    onClick = { },
-                    shape = CircleShape,
-                    color = Color.White,
-                    shadowElevation = 2.dp
-                ) {
-                    Box(Modifier.size(42.dp), contentAlignment = Alignment.Center) {
-                        Icon(Icons.Outlined.NotificationsNone, contentDescription = "Notifikasi", tint = Ink, modifier = Modifier.size(22.dp))
-                        Box(Modifier.align(Alignment.TopEnd).padding(top = 8.dp, end = 9.dp).size(7.dp).clip(CircleShape).background(Color(0xFFFF8A70)))
+                Spacer(Modifier.width(9.dp))
+                Surface(onClick = { }, shape = CircleShape, color = Color.White, shadowElevation = 3.dp) {
+                    Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
+                        Icon(Icons.Outlined.NotificationsNone, "Notifikasi", tint = Color(0xFF25365B), modifier = Modifier.size(21.dp))
+                        Box(Modifier.align(Alignment.TopEnd).padding(top = 9.dp, end = 10.dp).size(7.dp).clip(CircleShape).background(Color(0xFF6E8BFF)))
                     }
                 }
             }
         }
         item {
-            Box(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(27.dp))
-                    .background(Brush.linearGradient(listOf(Color(0xFF3678E8), Color(0xFF5A9EF5), Color(0xFF7BC5F5))))
-            ) {
+            Box(Modifier.fillMaxWidth().height(205.dp).clip(RoundedCornerShape(30.dp)).background(Brush.linearGradient(listOf(Color(0xFF101A35), Color(0xFF172D59), Color(0xFF294B91))))) {
                 Canvas(Modifier.matchParentSize()) {
-                    drawCircle(Color.White.copy(alpha = .09f), size.minDimension * .75f, Offset(size.width * .94f, size.height * .08f))
-                    drawCircle(Color.White.copy(alpha = .08f), size.minDimension * .48f, Offset(size.width * .84f, size.height * .93f))
-                    drawCircle(Color.White.copy(alpha = .07f), size.minDimension * .27f, Offset(size.width * .68f, size.height * .18f))
+                    drawCircle(Color(0xFF638BFF).copy(alpha = .18f), size.minDimension * .53f, Offset(size.width * .88f, size.height * .22f))
+                    drawCircle(Color(0xFF9B8BFF).copy(alpha = .18f), size.minDimension * .31f, Offset(size.width * .94f, size.height * .75f))
+                    drawCircle(Color.White.copy(alpha = .07f), size.minDimension * .19f, Offset(size.width * .70f, size.height * .91f))
                 }
-                Column(Modifier.fillMaxWidth(.82f).padding(20.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-                    Text("RUANG DIGITALMU", color = Color.White.copy(alpha = .82f), fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp)
-                    Text("Satu tempat.\nBanyak kemungkinan.", color = Color.White, fontSize = 23.sp, lineHeight = 28.sp, fontWeight = FontWeight.ExtraBold)
-                    Text("Atur hal penting dalam hidupmu dengan lebih mudah.", color = Color.White.copy(alpha = .91f), fontSize = 11.sp, lineHeight = 17.sp)
-                    Spacer(Modifier.height(3.dp))
-                    Row(
-                        Modifier.clip(RoundedCornerShape(30.dp)).background(Color.White).clickable { onOpen(Destination.Activities) }
-                            .padding(horizontal = 14.dp, vertical = 9.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text("Mulai sekarang", color = Color(0xFF356FD1), fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                        Spacer(Modifier.width(6.dp))
-                        Icon(Icons.Outlined.ArrowForward, null, tint = Color(0xFF356FD1), modifier = Modifier.size(14.dp))
+                Column(Modifier.fillMaxWidth(.76f).align(Alignment.CenterStart).padding(start = 21.dp, top = 20.dp, bottom = 20.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Box(Modifier.size(6.dp).clip(CircleShape).background(Color(0xFF77E4D2)))
+                        Text("SATU EKOSISTEM UNTUKMU", color = Color(0xFFB8C9F2), fontSize = 8.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.3.sp)
+                    }
+                    Text("Semua hal penting,\ndalam satu kendali.", color = Color.White, fontSize = 24.sp, lineHeight = 29.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-.6).sp)
+                    Text("Keuangan, sekolah, agenda, dan dokumen.", color = Color(0xFFB8C7E3), fontSize = 10.sp)
+                    Row(Modifier.clip(RoundedCornerShape(30.dp)).background(Color(0xFF6D8EFF)).clickable { onOpen(Destination.Activities) }.padding(horizontal = 13.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text("Atur harimu", color = Color.White, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        Spacer(Modifier.width(7.dp))
+                        Icon(Icons.Outlined.ArrowUpward, null, tint = Color.White, modifier = Modifier.size(12.dp))
                     }
                 }
-                Box(Modifier.align(Alignment.CenterEnd).padding(end = 13.dp).size(76.dp).clip(CircleShape).background(Color.White.copy(alpha = .15f)), contentAlignment = Alignment.Center) {
-                    Box(Modifier.size(57.dp).clip(CircleShape).background(Color.White.copy(alpha = .20f)), contentAlignment = Alignment.Center) {
+                Box(Modifier.align(Alignment.CenterEnd).padding(end = 14.dp).size(91.dp).clip(CircleShape).background(Brush.radialGradient(listOf(Color(0xFF91B5FF).copy(alpha = .38f), Color(0xFF91B5FF).copy(alpha = .03f)))), contentAlignment = Alignment.Center) {
+                    Box(Modifier.size(61.dp).clip(RoundedCornerShape(22.dp)).background(Brush.linearGradient(listOf(Color(0xFF8FB4FF), Color(0xFF6579E8)))), contentAlignment = Alignment.Center) {
                         Icon(Icons.Outlined.AutoAwesome, null, tint = Color.White, modifier = Modifier.size(31.dp))
                     }
                 }
             }
         }
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                DashboardStat("4", "Fitur utama", Icons.Outlined.Apps, Color(0xFFEAF3FF), Blue, Modifier.weight(1f))
-                DashboardStat("24/7", "Siap digunakan", Icons.Outlined.Bolt, Color(0xFFFFF4E8), Color(0xFFE99A4B), Modifier.weight(1f))
-                DashboardStat("AI", "Asisten pintar", Icons.Outlined.AutoAwesome, Color(0xFFF1EDFF), Color(0xFF8C72D8), Modifier.weight(1f))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                MiniStat("04", "Ruang produktif", Color(0xFF17264A), Modifier.weight(1f))
+                MiniStat("01", "Asisten AI", Color(0xFF6F66C9), Modifier.weight(1f))
+                MiniStat("∞", "Kemungkinan", Color(0xFF268F83), Modifier.weight(1f))
             }
         }
         item {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.SpaceBetween) {
-                SectionHeading("Jelajahi OmniApp", "Semua kebutuhan dalam genggaman")
-                Text("4 layanan", color = Blue, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
+                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text("Pusat aktivitas", color = Color(0xFF14213D), fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = (-.4).sp)
+                    Text("Pilih ruang yang ingin kamu buka", color = Color(0xFF8994A9), fontSize = 10.sp)
+                }
+                Text("LIHAT 4", color = Color(0xFF617FE8), fontSize = 8.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
             }
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(13.dp))
             Column(verticalArrangement = Arrangement.spacedBy(11.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(11.dp)) {
-                    FeatureCard("DompetKu", "Keuangan lebih teratur", Icons.Outlined.AccountBalanceWallet, Color(0xFFEAF3FF), Blue, Modifier.weight(1f)) { onOpen(Destination.Finance) }
-                    FeatureCard("SekolahKu", "Belajar lebih fokus", Icons.Outlined.School, Color(0xFFFFF3E8), Color(0xFFE99A4B), Modifier.weight(1f)) { onOpen(Destination.School) }
+                    PremiumFeature("DompetKu", "Keuangan lebih terkendali", "01", Icons.Outlined.AccountBalanceWallet, Color(0xFF17264A), Color(0xFF91B6FF), Modifier.weight(1.15f), 150.dp) { onOpen(Destination.Finance) }
+                    PremiumFeature("SekolahKu", "Belajar terarah", "02", Icons.Outlined.School, Color(0xFFEBF0FF), Color(0xFF6679D9), Modifier.weight(.85f), 150.dp) { onOpen(Destination.School) }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(11.dp)) {
-                    FeatureCard("Ingatkan", "Agenda dan pengingat", Icons.Outlined.CalendarMonth, Color(0xFFEAF8F1), Color(0xFF36A77B), Modifier.weight(1f)) { onOpen(Destination.Activities) }
-                    FeatureCard("DokumenKu", "Dokumen jadi praktis", Icons.Outlined.Description, Color(0xFFF2EDFF), Color(0xFF8C72D8), Modifier.weight(1f)) { onOpen(Destination.Documents) }
+                    PremiumFeature("Ingatkan", "Agenda tanpa terlewat", "03", Icons.Outlined.CalendarMonth, Color(0xFFE5F5F0), Color(0xFF278E79), Modifier.weight(.85f), 142.dp) { onOpen(Destination.Activities) }
+                    PremiumFeature("DokumenKu", "Buat dokumen praktis", "04", Icons.Outlined.Description, Color(0xFFF0ECFF), Color(0xFF806BCB), Modifier.weight(1.15f), 142.dp) { onOpen(Destination.Documents) }
                 }
             }
         }
         item {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                SectionHeading("Asisten AI", "Teman berpikir dan berkarya")
-                Text("Buka chat", color = Blue, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clickable { onAssistant() })
-            }
-            Row(
-                Modifier.fillMaxWidth().padding(top = 11.dp).clip(RoundedCornerShape(22.dp))
-                    .background(Color.White).clickable { onAssistant() }.padding(15.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Box(Modifier.size(49.dp).clip(RoundedCornerShape(17.dp)).background(PaleBlue), contentAlignment = Alignment.Center) {
-                    RobotFace(Modifier.size(35.dp), Blue)
+                Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text("Omni AI", color = Color(0xFF14213D), fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)
+                    Text("Asisten untuk ide dan pekerjaanmu", color = Color(0xFF8994A9), fontSize = 10.sp)
                 }
+                Text("BUKA CHAT  ↗", color = Color(0xFF657FE4), fontSize = 8.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clickable { onAssistant() })
+            }
+            Row(Modifier.fillMaxWidth().padding(top = 11.dp).clip(RoundedCornerShape(23.dp)).background(Brush.linearGradient(listOf(Color(0xFFE9EEFF), Color(0xFFF5F2FF)))).clickable { onAssistant() }.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(48.dp).clip(RoundedCornerShape(17.dp)).background(Color.White), contentAlignment = Alignment.Center) { RobotFace(Modifier.size(34.dp), Color(0xFF647BE4)) }
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("Ada yang bisa dibantu?", color = Ink, fontWeight = FontWeight.Bold, fontSize = 13.sp)
-                    Text("Tanya, susun ide, atau buat draf.", color = Muted, fontSize = 10.sp)
+                    Text("Mulai percakapan", color = Color(0xFF1A2850), fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    Text("Tanya sesuatu atau kembangkan ide.", color = Color(0xFF7F8BA7), fontSize = 9.sp)
                 }
-                Box(Modifier.size(32.dp).clip(CircleShape).background(SurfaceBlue), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Outlined.ArrowForward, null, tint = Blue, modifier = Modifier.size(17.dp))
-                }
+                Box(Modifier.size(31.dp).clip(CircleShape).background(Color(0xFF647BE4)), contentAlignment = Alignment.Center) { Icon(Icons.Outlined.ArrowForward, null, tint = Color.White, modifier = Modifier.size(16.dp)) }
             }
         }
         item {
-            SectionHeading("Akses cepat", "Lanjutkan aktivitasmu")
-            Row(Modifier.fillMaxWidth().padding(top = 11.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                QuickTile("Tugas", Icons.Outlined.CheckCircleOutline, Modifier.weight(1f)) { onOpen(Destination.Activities) }
-                QuickTile("Catatan", Icons.Outlined.EditNote, Modifier.weight(1f)) { onOpen(Destination.School) }
-                QuickTile("Dokumen", Icons.Outlined.FolderOpen, Modifier.weight(1f)) { onOpen(Destination.Documents) }
-            }
+            Text("OMNIAPP  /  ALL YOUR LIFE, IN ONE PLACE", Modifier.fillMaxWidth().padding(top = 2.dp), color = Color(0xFFAAB3C2), fontSize = 8.sp, letterSpacing = 1.1.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
         }
-        item {
-            Text("OMNIAPP  •  ALL IN ONE", Modifier.fillMaxWidth().padding(top = 2.dp), color = Color(0xFFB0BBCB), fontSize = 9.sp, letterSpacing = 1.2.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+    }
+}
+
+@Composable
+private fun MiniStat(value: String, label: String, accent: Color, modifier: Modifier) {
+    Column(modifier.clip(RoundedCornerShape(18.dp)).background(Color.White).padding(13.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        Text(value, color = accent, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
+        Text(label, color = Color(0xFF8792A8), fontSize = 9.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+@Composable
+private fun PremiumFeature(title: String, subtitle: String, number: String, icon: androidx.compose.ui.graphics.vector.ImageVector,
+    background: Color, accent: Color, modifier: Modifier, cardHeight: androidx.compose.ui.unit.Dp, onClick: () -> Unit) {
+    Column(modifier.height(cardHeight).clip(RoundedCornerShape(24.dp)).background(background).clickable { onClick() }.padding(15.dp), verticalArrangement = Arrangement.SpaceBetween) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Top) {
+            Box(Modifier.size(39.dp).clip(RoundedCornerShape(14.dp)).background(if (background == Color(0xFF17264A)) Color.White.copy(alpha = .12f) else Color.White.copy(alpha = .85f)), contentAlignment = Alignment.Center) {
+                Icon(icon, null, tint = if (background == Color(0xFF17264A)) Color(0xFF9CB9FF) else accent, modifier = Modifier.size(20.dp))
+            }
+            Text(number, color = if (background == Color(0xFF17264A)) Color(0xFF8293B7) else accent.copy(alpha = .7f), fontSize = 9.sp, fontWeight = FontWeight.Bold)
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(title, color = if (background == Color(0xFF17264A)) Color.White else Color(0xFF17243F), fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            Text(subtitle, color = if (background == Color(0xFF17264A)) Color(0xFFB3C0D9) else Color(0xFF8490A5), fontSize = 9.sp, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
     }
 }
