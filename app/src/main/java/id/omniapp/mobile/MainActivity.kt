@@ -141,7 +141,7 @@ private fun BottomNavItem(
     onClick: () -> Unit
 ) {
     Column(
-        Modifier.weight(1f).fillMaxHeight().clickable { onClick() },
+        Modifier.width(64.dp).fillMaxHeight().clickable { onClick() },
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
