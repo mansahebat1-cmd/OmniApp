@@ -123,7 +123,7 @@ private fun OmniBottomBar(selected: Destination, onSelect: (Destination) -> Unit
                         .background(Brush.linearGradient(listOf(Color(0xFF08B8F5), Color(0xFF3157E8)))),
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Outlined.Chat, contentDescription = "Asisten AI", tint = Color.White, modifier = Modifier.size(27.dp))
+                    AiHeadIcon(Modifier.size(38.dp))
                 }
                 Text("AI", color = if (selected == Destination.Assistant) Blue else Ink, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
             }
@@ -335,6 +335,31 @@ private fun AssistantScreen() {
                 }
             }) { Icon(Icons.Outlined.Send, null, tint = Blue) }
         }
+    }
+}
+
+@Composable
+private fun AiHeadIcon(modifier: Modifier = Modifier) {
+    Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        val white = Color.White
+        val dark = Color(0xFF102A62)
+        val cyan = Color(0xFF54D9FF)
+        // Side ear pieces and rounded robot head.
+        drawRoundRect(white, Offset(w * .08f, h * .31f), androidx.compose.ui.geometry.Size(w * .84f, h * .56f),
+            androidx.compose.ui.geometry.CornerRadius(w * .20f))
+        drawRoundRect(dark, Offset(w * .18f, h * .39f), androidx.compose.ui.geometry.Size(w * .64f, h * .34f),
+            androidx.compose.ui.geometry.CornerRadius(w * .14f))
+        drawRoundRect(white, Offset(w * .02f, h * .43f), androidx.compose.ui.geometry.Size(w * .13f, h * .27f),
+            androidx.compose.ui.geometry.CornerRadius(w * .07f))
+        drawRoundRect(white, Offset(w * .85f, h * .43f), androidx.compose.ui.geometry.Size(w * .13f, h * .27f),
+            androidx.compose.ui.geometry.CornerRadius(w * .07f))
+        drawLine(white, Offset(w * .5f, h * .30f), Offset(w * .5f, h * .16f), strokeWidth = w * .055f, cap = StrokeCap.Round)
+        drawCircle(cyan, w * .055f, Offset(w * .5f, h * .13f))
+        drawCircle(cyan, w * .045f, Offset(w * .37f, h * .54f))
+        drawCircle(cyan, w * .045f, Offset(w * .63f, h * .54f))
+        drawLine(cyan, Offset(w * .39f, h * .64f), Offset(w * .61f, h * .64f), strokeWidth = w * .04f, cap = StrokeCap.Round)
     }
 }
 
