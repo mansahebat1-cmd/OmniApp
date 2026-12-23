@@ -49,7 +49,7 @@ class MainActivity : ComponentActivity() {
 
 private enum class Destination(val label: String) {
     Home("Beranda"), Finance("DompetKu"), School("SekolahKu"),
-    Activities("Ingatkan"), Documents("DokumenKu"), Assistant("AI")
+    Activities("Ingatkan"), Documents("DokumenKu"), Assistant("AI"), Profile("Profil")
 }
 
 @Composable
@@ -64,45 +64,11 @@ private fun OmniApp() {
         Scaffold(
             containerColor = Color(0xFFF8FAFE),
             bottomBar = {
-                NavigationBar(
-                    containerColor = Color.White,
-                    tonalElevation = 10.dp
-                ) {
-                    listOf(Destination.Home, Destination.Finance, Destination.School, Destination.Activities, Destination.Documents).forEach { item ->
-                        NavigationBarItem(
-                            selected = destination == item,
-                            onClick = { destination = item },
-                            icon = {
-                                Icon(
-                                    when (item) {
-                                        Destination.Home -> Icons.Outlined.Home
-                                        Destination.Finance -> Icons.Outlined.AccountBalanceWallet
-                                        Destination.School -> Icons.Outlined.School
-                                        Destination.Activities -> Icons.Outlined.CalendarMonth
-                                        else -> Icons.Outlined.Description
-                                    }, contentDescription = item.label
-                                )
-                            },
-                            label = { Text(item.label, fontSize = 9.sp, maxLines = 1) },
-                            colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = Blue, selectedTextColor = Blue,
-                                indicatorColor = PaleBlue, unselectedIconColor = Muted
-                            )
-                        )
-                    }
-                }
-            },
-            floatingActionButton = {
-                if (destination != Destination.Assistant) {
-                    FloatingActionButton(
-                        onClick = { destination = Destination.Assistant },
-                        containerColor = Blue,
-                        contentColor = Color.White,
-                        shape = CircleShape
-                    ) { RobotFace(Modifier.size(34.dp), Color.White) }
-                }
-            },
-            floatingActionButtonPosition = FabPosition.Center
+                OmniBottomBar(
+                    selected = destination,
+                    onSelect = { destination = it }
+                )
+            }
         ) { padding ->
             AnimatedContent(
                 targetState = destination,
@@ -123,9 +89,65 @@ private fun OmniApp() {
                     Destination.Documents -> ModuleScreen("DokumenKu", "Buat dan kelola dokumen dengan praktis.", Icons.Outlined.Description,
                         listOf("Surat resmi", "CV dan lamaran kerja", "Undangan", "Surat izin", "Editor dokumen", "Ekspor PDF", "Buat draf dengan AI"))
                     Destination.Assistant -> AssistantScreen()
+                    Destination.Profile -> ModuleScreen("Profil", "Pengaturan dan informasi akun OmniApp.", Icons.Outlined.Person,
+                        listOf("Informasi akun", "Pengaturan aplikasi", "Preferensi notifikasi", "Tentang OmniApp"))
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun OmniBottomBar(selected: Destination, onSelect: (Destination) -> Unit) {
+    Surface(
+        color = Color.White,
+        shadowElevation = 12.dp,
+        shape = RoundedCornerShape(topStart = 25.dp, topEnd = 25.dp)
+    ) {
+        Row(
+            Modifier.fillMaxWidth().navigationBarsPadding().height(76.dp).padding(horizontal = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceEvenly
+        ) {
+            BottomNavItem("Beranda", Icons.Outlined.Home, selected == Destination.Home) { onSelect(Destination.Home) }
+            BottomNavItem("Menu", Icons.Outlined.GridView, selected == Destination.Finance || selected == Destination.School || selected == Destination.Documents) {
+                onSelect(Destination.Home)
+            }
+            Column(
+                Modifier.weight(1f).fillMaxHeight().clickable { onSelect(Destination.Assistant) },
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Box(
+                    Modifier.size(54.dp).clip(CircleShape)
+                        .background(Brush.linearGradient(listOf(Color(0xFF08B8F5), Color(0xFF3157E8)))),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(Icons.Outlined.Chat, contentDescription = "Asisten AI", tint = Color.White, modifier = Modifier.size(27.dp))
+                }
+                Text("AI", color = if (selected == Destination.Assistant) Blue else Ink, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
+            }
+            BottomNavItem("Kalender", Icons.Outlined.CalendarMonth, selected == Destination.Activities) { onSelect(Destination.Activities) }
+            BottomNavItem("Profil", Icons.Outlined.Person, selected == Destination.Profile) { onSelect(Destination.Profile) }
+        }
+    }
+}
+
+@Composable
+private fun BottomNavItem(
+    label: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    selected: Boolean,
+    onClick: () -> Unit
+) {
+    Column(
+        Modifier.weight(1f).fillMaxHeight().clickable { onClick() },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Icon(icon, contentDescription = label, tint = if (selected) Blue else Muted, modifier = Modifier.size(23.dp))
+        Spacer(Modifier.height(4.dp))
+        Text(label, color = if (selected) Blue else Ink, fontSize = 10.sp, maxLines = 1)
     }
 }
 
